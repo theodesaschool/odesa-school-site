@@ -57,7 +57,7 @@ STATIC_PAGES = {
     "contact.html": ("contact.html", "Contact {site}: email, phone and Instagram. We reply within 24 hours."),
 }
 INDEX_DESC = ("A small, privately held collection of original Odesa School paintings, 1930s–1980s: "
-              "luminous color, free brushwork, the light and sea of Odesa.")
+              "luminous color, free brushwork, the light and sea of Odesa (Odessa), Ukraine.")
 DEFAULT_IMAGE = "images/hero-odesa-opera.jpg"
 # Украинские описания тех же страниц (для мета-тегов украинских версий в ua/)
 STATIC_DESC_UA = {

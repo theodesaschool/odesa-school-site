@@ -27,7 +27,7 @@ TEMPLATES = ["index.html", "catalog.html", "artists.html", "artist.html", "paint
              "about.html", "contact.html", "how-to-buy.html", "404.html"]
 # Украинские версии страниц (создаёт build_seo.py в папке ua/)
 UA_PAGES = ["index.html", "catalog.html", "artists.html", "about.html", "contact.html", "how-to-buy.html"]
-OLD_SITE_NAMES = ["Odesa Art Gallery", "Odesa Art School"]  # «Odesa Art School» в биографиях — училище, это нормально
+OLD_SITE_NAMES = ["Odesa Art Gallery", "Odesa Art School", "The Odesa School"]  # «Odesa Art School» в биографиях — училище, это нормально
 PRIVATE_NAME_RX = re.compile(r"invoice|инвойс|цен[ыа]|price|\.pdf$|\.pages$|копия|backup", re.I)
 PRICE_RX = re.compile(r"[$€₴£]\s?\d|\d\s?(грн|USD|EUR|UAH|GBP)\b", re.I)
 MAX_FILE = 25 * 1024 * 1024

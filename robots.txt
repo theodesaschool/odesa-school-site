@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://theodesaschool.com/sitemap.xml
+Sitemap: https://odesafineart.com/sitemap.xml

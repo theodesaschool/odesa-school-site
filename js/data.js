@@ -8,7 +8,7 @@
   artist by editing those JSON files only — no HTML or JS changes needed.
 */
 /* site:start — создаётся tools/build_seo.py из tools/seo.config.json, не править вручную */
-const SITE_NAME = "The Odesa School";
+const SITE_NAME = "Odesa Fine Art";
 /* site:end */
 
 const I18N_COMMON = {

@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## О проекте
 
-Статический двуязычный (EN/UA) сайт «The Odesa School» — частная коллекция одесской живописи 1930–1980-х. Без npm и фреймворков: HTML + CSS + чистый JS, плюс Python-скрипты в `tools/` и тесты в `tests/`.
+Статический двуязычный (EN/UA) сайт «Odesa Fine Art» (до 28.11.2026 — «The Odesa School») — частная коллекция одесской живописи 1930–1980-х. Без npm и фреймворков: HTML + CSS + чистый JS, плюс Python-скрипты в `tools/` и тесты в `tests/`.
 
-Название сайта задаётся **только** в `tools/seo.config.json` (`site_name`); `build_seo.py` подставляет его в шапку, подвал, заголовки, мета-теги и `js/data.js` (`SITE_NAME`). «Odesa Art School» в биографиях художников — это настоящее училище, его не заменять.
+Название сайта задаётся **только** в `tools/seo.config.json` (`site_name`); `build_seo.py` подставляет его в шапку, подвал, заголовки, мета-теги и `js/data.js` (`SITE_NAME`). «Odesa Art School» в биографиях художников — это настоящее училище, его не заменять. «Odesa School» в текстах — название художественного направления, тоже оставлять; старое название сайта «The Odesa School» в шапке/заголовках ловит `check_site.py`.
 
 ## Запуск локально
 
@@ -91,12 +91,13 @@ python3 serve.py
 
 ## SEO
 
-- Адрес сайта лежит в `tools/seo.config.json` (`site_url`): `https://theodesaschool.com`. При смене домена — поправить здесь и перезапустить скрипт.
+- Адрес сайта лежит в `tools/seo.config.json` (`site_url`): `https://odesafineart.com`. При смене домена — поправить здесь и перезапустить скрипт.
 - Скрипт также вставляет блок `<!-- seo:start --> … <!-- seo:end -->` в `<head>` статических страниц (description, Open Graph, canonical, favicon). Текст описаний задан в `tools/build_seo.py` (`STATIC_PAGES`); не править блок руками.
 - Сгенерированные страницы используют `<base href="/">`, поэтому сайт должен лежать в корне домена (не в подпапке вроде `user.github.io/repo/`).
 - Описание картины для поисковиков берётся из `description.en`; если пусто — собирается из названия, техники, размера и цены (у проданных — «sold»). В карточке VisualArtwork есть `offers` (Offer: цена, USD, наличие) — у проданных его нет.
-- Хостинг — **GitHub Pages** (репозиторий `theodesaschool/odesa-school-site`, ветка `main`, папка `/root`). Домен `theodesaschool.com` подключён через файл `CNAME` в корне репозитория + DNS-записи в Cloudflare (4 A-записи на IP GitHub Pages для `@`, CNAME `www` → `theodesaschool.github.io`, обе без прокси — «DNS only»).
-- **Google Search Console** подключён (ресурс «префикс URL» `https://theodesaschool.com/`, аккаунт владельца, подтверждён 28.11.2026 файлом `googlef278bc5e8486cbe6.html` в корне). Этот файл **не удалять и не переименовывать** — иначе Google снимет подтверждение. Карта сайта `sitemap.xml` отправлена там же.
+- Хостинг — **GitHub Pages** (репозиторий `theodesaschool/odesa-school-site`, ветка `main`, папка `/root`). Домен `odesafineart.com` (куплен в Cloudflare 28.11.2026) подключён через файл `CNAME` в корне репозитория + DNS-записи в Cloudflare (4 A-записи на IP GitHub Pages для `@`, CNAME `www` → `theodesaschool.github.io`, обе без прокси — «DNS only»).
+- **Старый домен `theodesaschool.com`** оставлен ради старых ссылок: в Cloudflare его записи проксированы (оранжевое облако), и правило Redirect Rules отправляет любой адрес `theodesaschool.com/…` и `www.…` на `https://odesafineart.com/…` (301, путь сохраняется). Домен продлевать минимум год после переезда. Instagram и Linktree остались `@theodesaschool`.
+- **Google Search Console** подключён (ресурсы «префикс URL» `https://odesafineart.com/` и старый `https://theodesaschool.com/`, аккаунт владельца, подтверждение файлом `googlef278bc5e8486cbe6.html` в корне). Этот файл **не удалять и не переименовывать** — иначе Google снимет подтверждение. Карта сайта `sitemap.xml` отправлена там же.
 - Публикация = обычный git push в `main`: GitHub Pages сам пересобирает и выкладывает сайт за одну-две минуты. Перед пушем: `python3 tools/build_seo.py` → `python3 tools/check_site.py` (только читает файлы: цена у каждой картины и на её странице, пропавшие фото, старые названия, лишние страницы) → тесты.
 - Скрипт также пишет `llms.txt` — краткую справку о сайте для ИИ-ассистентов (художники, картины с ценами, ссылки), разметку schema.org (WebSite/Organization на главной, CollectionPage + ItemList в каталоге и списке художников, VisualArtwork с размерами, Person, BreadcrumbList) и `sitemap.xml` с обеими языковыми версиями и фото.
 - На каталоге и списке художников скрипт вставляет блок `<!-- seo-static:start -->…<!-- seo-static:end -->` — список со ссылками для роботов без JavaScript (у посетителей он скрыт).
@@ -127,7 +128,7 @@ python3 serve.py
 ## Git
 
 - **Git и публикацию Claude делает сам, сразу после готовой правки сайта**, не спрашивая отдельно и не прося пользователя запускать команды или нажимать кнопки на GitHub.
-- Порядок: `python3 tools/build_seo.py` → `python3 tools/check_site.py` → `.venv/bin/pytest tests -q` → `git commit` → `git push origin main` → дождаться обновления theodesaschool.com (обычно ~1 минута) и проверить живой сайт. `git commit` и `git push` запускать отдельными командами.
+- Порядок: `python3 tools/build_seo.py` → `python3 tools/check_site.py` → `.venv/bin/pytest tests -q` → `git commit` → `git push origin main` → дождаться обновления odesafineart.com (обычно ~1 минута) и проверить живой сайт. `git commit` и `git push` запускать отдельными командами.
 - Если проверки или тесты падают — не публиковать, сначала исправить.
 - Правила из «Приватные данные» действуют и здесь: перед коммитом убедиться, что в изменения не попали инвойсы, цены клиентов, приватные документы и имена частных лиц (цены картин в поле `price` — можно).
 - Удалённый репозиторий: `https://github.com/theodesaschool/odesa-school-site` (публичный). `git push` в `main` = публикация сайта (см. SEO).

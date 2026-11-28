@@ -136,7 +136,7 @@ def test_ua_html_has_ukrainian_without_js(page, path):
 
 def test_en_html_points_to_ua_version(page):
     raw = page.request.get("/painting/lomykin-winter-morning.html").text()
-    assert 'hreflang="uk" href="https://theodesaschool.com/ua/painting/lomykin-winter-morning.html"' in raw
+    assert 'hreflang="uk" href="https://odesafineart.com/ua/painting/lomykin-winter-morning.html"' in raw
 
 
 def test_every_ua_painting_and_artist_page(page, paintings, artists):
