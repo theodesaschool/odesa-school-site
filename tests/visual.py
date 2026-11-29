@@ -56,6 +56,8 @@ def capture(out_dir):
                 ctx.add_init_script(f"localStorage.setItem('lang', '{lang}')")
                 # одинаковая «случайность» при каждом запуске, чтобы снимки были сравнимы
                 ctx.add_init_script("(() => { let s = 42; Math.random = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; })()")
+                # счётчик посещений не грузим из интернета
+                ctx.route("https://cloud.umami.is/**", lambda r: r.fulfill(status=200, content_type="application/javascript", body=""))
                 page = ctx.new_page()
                 for path in PAGES:
                     page.goto(f"{url}/{path}", wait_until="networkidle")

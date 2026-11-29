@@ -33,6 +33,20 @@ def base_url(site_url):
     return site_url
 
 
+# Счётчик посещений (cloud.umami.is) в тестах не грузим из интернета: отдаём пустой скрипт.
+ANALYTICS_URL = "https://cloud.umami.is/**"
+
+
+def stub_analytics(ctx):
+    ctx.route(ANALYTICS_URL, lambda r: r.fulfill(status=200, content_type="application/javascript", body=""))
+
+
+@pytest.fixture(autouse=True)
+def _no_analytics(request):
+    if "page" in request.fixturenames:
+        stub_analytics(request.getfixturevalue("context"))
+
+
 def load_json(name):
     return json.loads((ROOT / name).read_text(encoding="utf-8"))
 

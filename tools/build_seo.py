@@ -75,6 +75,10 @@ STATIC_DESC_UA = {
 STATIC_SCHEMA = {"index.html": "WebPage", "catalog.html": "CollectionPage", "artists.html": "CollectionPage",
                  "how-to-buy.html": "WebPage", "about.html": "AboutPage", "contact.html": "ContactPage"}
 INSTAGRAM = "https://instagram.com/theodesaschool"
+# Счётчик посещений Umami Cloud (без cookies; видит метки utm_* в ссылках). Код сайта не секретный.
+# data-domains: считаем только живой сайт, а не localhost и тесты.
+ANALYTICS = ('<script defer src="https://cloud.umami.is/script.js" '
+             'data-website-id="d870f981-3cc2-4a80-8f86-041506527e39" data-domains="odesafineart.com"></script>')
 
 # Языки: en — в корне сайта, ua — в папке ua/. hreflang и og:locale — стандартные коды (украинский = uk)
 LANGS = ("en", "ua")
@@ -261,6 +265,7 @@ class Builder:
                 f'if(l&&l!=="{lang}")location.replace({json.dumps(target)}+location.hash)}}catch(e){{}}</script>',
             ]
         lines.append('<link rel="icon" href="/favicon.svg" type="image/svg+xml">')
+        lines.append(ANALYTICS)
         if jsonld:
             data = json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/")
             lines.append(f'<script type="application/ld+json">{data}</script>')

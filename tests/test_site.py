@@ -21,7 +21,8 @@ NAV_ITEMS = ["home", "catalog", "artists", "howtobuy", "about", "contact"]
 OLD_NAMES = ["Odesa Art Gallery", "Odesa Art School"]
 # формат цены общий для всего проекта и хранится в tools/build_seo.py
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-from build_seo import format_price  # noqa: E402
+from build_seo import format_price, ANALYTICS  # noqa: E402
+from conftest import stub_analytics  # noqa: E402
 EMAIL = "nataliiavas.uk@gmail.com"
 HTML_LANG = {"en": "en", "ua": "uk"}  # код украинского языка в HTML — uk
 
@@ -258,6 +259,7 @@ MOBILE_PAGES = list(STATIC_PAGES) + ["painting/lomykin-winter-morning.html", "ar
 @pytest.mark.parametrize("path", MOBILE_PAGES)
 def test_mobile_no_horizontal_scroll(browser, base_url, path):
     ctx = browser.new_context(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True, base_url=base_url)
+    stub_analytics(ctx)
     page = ctx.new_page()
     open_page(page, "/" + path)
     overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
@@ -350,3 +352,12 @@ def test_accessibility(page, path):
     print(f"\n{path}: " + ", ".join(f"{v['id']} ({v['impact']}, {len(v['nodes'])})" for v in violations))
     critical = [v["id"] for v in violations if v["impact"] == "critical"]
     assert critical == [], f"критичные проблемы доступности: {critical}"
+
+
+@pytest.mark.parametrize("path", ["index.html", "ua/index.html", "catalog.html",
+                                  "painting/lomykin-winter-morning.html", "ua/artist/shelyuto.html"])
+def test_analytics_counter(path):
+    """Счётчик посещений Umami стоит на страницах ровно один раз и считает только живой сайт."""
+    raw = (Path(__file__).resolve().parent.parent / path).read_text(encoding="utf-8")
+    assert raw.count(ANALYTICS) == 1
+    assert 'data-domains="odesafineart.com"' in ANALYTICS
