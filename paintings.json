@@ -4894,5 +4894,249 @@
       }
     ],
     "details": []
+  },
+  {
+    "id": "lytvynenko-odesa-lane",
+    "artistId": "lytvynenko",
+    "title": {
+      "en": "Odesa Lane",
+      "ua": "Одеський провулок"
+    },
+    "year": 2003,
+    "medium": {
+      "en": "Oil on canvas",
+      "ua": "Полотно, олія"
+    },
+    "size": "69 × 84.5 cm (27.2 × 33.3 in)",
+    "status": "available",
+    "price": 3000,
+    "added": "2026-11-30",
+    "description": {
+      "en": "",
+      "ua": ""
+    },
+    "photos": {
+      "front": "images/paintings/lytvynenko-odesa-lane/front.jpg",
+      "framed": "images/paintings/lytvynenko-odesa-lane/framed.jpg",
+      "back": "images/paintings/lytvynenko-odesa-lane/back.jpg",
+      "documents": null,
+      "signature": null
+    },
+    "hue": [
+      "#afb1af",
+      "#918f88",
+      "#555651"
+    ],
+    "signature": {
+      "en": "Lower left: «В. Литвиненко»",
+      "ua": "Ліворуч унизу: «В. Литвиненко»"
+    },
+    "inscription": {
+      "en": "Reverse: «Одесса. Литвиненко Владимир Николаевич. „Одесский переулок“», х/м 69×84,5, 2003 г.; «Собственность автора»; № 5 (circled). On the frame — auction lot label № 132: «Литвиненко В. „Одеський провулок“, 2003. Полотно, олія, 69 × 84,5 см. Підпис знизу ліворуч»",
+      "ua": "Зворот: «Одесса. Литвиненко Владимир Николаевич. „Одесский переулок“», х/м 69×84,5, 2003 г.; «Собственность автора»; № 5 (в колі). На рамі — аукціонна етикетка лота № 132: «Литвиненко В. „Одеський провулок“, 2003. Полотно, олія, 69 × 84,5 см. Підпис знизу ліворуч»"
+    },
+    "condition": {
+      "en": "",
+      "ua": ""
+    },
+    "provenance": [],
+    "documents": [],
+    "details": []
+  },
+  {
+    "id": "lytvynenko-city-garden-summer-day",
+    "artistId": "lytvynenko",
+    "title": {
+      "en": "City Garden. Summer Day",
+      "ua": "Міський сад. Літній день"
+    },
+    "year": 2009,
+    "medium": {
+      "en": "Oil on canvas",
+      "ua": "Полотно, олія"
+    },
+    "size": "43.8 × 55.3 cm (17.2 × 21.8 in)",
+    "status": "available",
+    "added": "2026-11-30",
+    "description": {
+      "en": "",
+      "ua": ""
+    },
+    "photos": {
+      "front": "images/paintings/lytvynenko-city-garden-summer-day/front.jpg",
+      "framed": "images/paintings/lytvynenko-city-garden-summer-day/framed.jpg",
+      "back": "images/paintings/lytvynenko-city-garden-summer-day/back.jpg",
+      "documents": null,
+      "signature": null
+    },
+    "hue": [
+      "#a09f9a",
+      "#82827f",
+      "#5f605f"
+    ],
+    "signature": {
+      "en": "",
+      "ua": ""
+    },
+    "inscription": {
+      "en": "Reverse: № 114; «Литвиненко Владимир Ник. „Городской сад“. Летний день», х/м 43,8×55,3, 2009",
+      "ua": "Зворот: № 114; «Литвиненко Владимир Ник. „Городской сад“. Летний день», х/м 43,8×55,3, 2009"
+    },
+    "condition": {
+      "en": "",
+      "ua": ""
+    },
+    "provenance": [],
+    "documents": [],
+    "details": []
+  },
+  {
+    "id": "lytvynenko-beachgoers",
+    "artistId": "lytvynenko",
+    "title": {
+      "en": "Beachgoers",
+      "ua": "Пляжники"
+    },
+    "year": null,
+    "yearNote": {
+      "en": "date unknown",
+      "ua": "дата невідома"
+    },
+    "medium": {
+      "en": "Oil on cardboard",
+      "ua": "Картон, олія"
+    },
+    "size": "33.4 × 45.5 cm (13.1 × 17.9 in)",
+    "status": "available",
+    "added": "2026-11-30",
+    "description": {
+      "en": "",
+      "ua": ""
+    },
+    "photos": {
+      "front": "images/paintings/lytvynenko-beachgoers/front.jpg",
+      "framed": "images/paintings/lytvynenko-beachgoers/framed.jpg",
+      "back": "images/paintings/lytvynenko-beachgoers/back.jpg",
+      "documents": null,
+      "signature": null
+    },
+    "hue": [
+      "#bfb087",
+      "#9a8e68",
+      "#545648"
+    ],
+    "signature": {
+      "en": "",
+      "ua": ""
+    },
+    "inscription": {
+      "en": "Reverse: «Литвиненко Владимир Николаевич. „Пляжники“», к/м 33,4×45,5",
+      "ua": "Зворот: «Литвиненко Владимир Николаевич. „Пляжники“», к/м 33,4×45,5"
+    },
+    "condition": {
+      "en": "",
+      "ua": ""
+    },
+    "provenance": [],
+    "documents": [],
+    "details": []
+  },
+  {
+    "id": "shelyuto-crimea-study",
+    "artistId": "shelyuto",
+    "title": {
+      "en": "Crimea. Study",
+      "ua": "Крим. Етюд"
+    },
+    "year": 1952,
+    "medium": {
+      "en": "Oil on cardboard",
+      "ua": "Картон, олія"
+    },
+    "size": "19.3 × 38 cm (7.6 × 15.0 in)",
+    "status": "available",
+    "added": "2026-11-30",
+    "description": {
+      "en": "",
+      "ua": ""
+    },
+    "photos": {
+      "front": "images/paintings/shelyuto-crimea-study/front.jpg",
+      "framed": "images/paintings/shelyuto-crimea-study/framed.jpg",
+      "back": "images/paintings/shelyuto-crimea-study/back.jpg",
+      "documents": null,
+      "signature": null
+    },
+    "hue": [
+      "#aa9f93",
+      "#9e8e7c",
+      "#626056"
+    ],
+    "signature": {
+      "en": "",
+      "ua": ""
+    },
+    "inscription": {
+      "en": "Reverse: № 377 (circled); «Крым. Этюд», к/м 19,3×38, г. исп. 1952; «Шелюто Николай Андреевич, 22.II.1906 – 06.II.1984»",
+      "ua": "Зворот: № 377 (в колі); «Крым. Этюд», к/м 19,3×38, г. исп. 1952; «Шелюто Николай Андреевич, 22.II.1906 – 06.II.1984»"
+    },
+    "condition": {
+      "en": "",
+      "ua": ""
+    },
+    "provenance": [],
+    "documents": [],
+    "details": []
+  },
+  {
+    "id": "kryzhevskiy-fortress-in-sudak",
+    "artistId": "kryzhevskiy",
+    "title": {
+      "en": "Fortress in Sudak",
+      "ua": "Фортеця в Судаку"
+    },
+    "year": null,
+    "yearNote": {
+      "en": "date unknown",
+      "ua": "дата невідома"
+    },
+    "medium": {
+      "en": "Tempera on cardboard",
+      "ua": "Картон, темпера"
+    },
+    "size": "65 × 49 cm (25.6 × 19.3 in)",
+    "status": "available",
+    "added": "2026-11-30",
+    "description": {
+      "en": "",
+      "ua": ""
+    },
+    "photos": {
+      "front": "images/paintings/kryzhevskiy-fortress-in-sudak/front.jpg",
+      "framed": "images/paintings/kryzhevskiy-fortress-in-sudak/framed.jpg",
+      "back": "images/paintings/kryzhevskiy-fortress-in-sudak/back.jpg",
+      "documents": null,
+      "signature": null
+    },
+    "hue": [
+      "#c5c4bd",
+      "#a19070",
+      "#5e616b"
+    ],
+    "signature": {
+      "en": "Lower right",
+      "ua": "Праворуч унизу"
+    },
+    "inscription": {
+      "en": "Reverse: «Заслуж. худож. України»; «Крижевский Григорий Зиновьевич (1918–1992), Одесса»; «Крепость в Судаке», к/темпера 65×49",
+      "ua": "Зворот: «Заслуж. худож. України»; «Крижевский Григорий Зиновьевич (1918–1992), Одеса»; «Крепость в Судаке», к/темпера 65×49"
+    },
+    "condition": {
+      "en": "",
+      "ua": ""
+    },
+    "provenance": [],
+    "documents": [],
+    "details": []
   }
 ]

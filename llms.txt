@@ -8,7 +8,7 @@ All pages exist in English (https://odesafineart.com/) and Ukrainian (https://od
 
 ## Main pages
 
-- [Catalog](https://odesafineart.com/catalog.html): Browse 91 original paintings of the Odesa School, 1930s–1980s. Every work is documented, with provenance. Prices in US dollars.
+- [Catalog](https://odesafineart.com/catalog.html): Browse 96 original paintings of the Odesa School, 1930s–1980s. Every work is documented, with provenance. Prices in US dollars.
 - [Artists](https://odesafineart.com/artists.html): 14 Odesa School painters, 1930s–1980s: biographies and their works in the collection.
 - [How to Buy](https://odesafineart.com/how-to-buy.html): How to buy a painting from Odesa Fine Art: six steps from enquiry to delivery, with payment and shipping options.
 - [About the Collection](https://odesafineart.com/about.html): Odesa Fine Art: a privately held collection of Odesa painting from the 1930s–1980s, selected, researched and documented by its owner.
@@ -16,12 +16,12 @@ All pages exist in English (https://odesafineart.com/) and Ukrainian (https://od
 
 ## Artists
 
-- [Mykola Shelyuto](https://odesafineart.com/artist/shelyuto.html) (1906–1984), 43 works in the collection: Mykola Shelyuto (1906–1984) was a Ukrainian landscape painter and Honoured Figure of Arts of Ukraine. He was born on 22 February 1906 in the village of Glukhovka (now Gomel region, Belarus) and died in Odesa on 6…
+- [Mykola Shelyuto](https://odesafineart.com/artist/shelyuto.html) (1906–1984), 44 works in the collection: Mykola Shelyuto (1906–1984) was a Ukrainian landscape painter and Honoured Figure of Arts of Ukraine. He was born on 22 February 1906 in the village of Glukhovka (now Gomel region, Belarus) and died in Odesa on 6…
 - [Kostiantyn Lomykin](https://odesafineart.com/artist/lomykin.html) (1924–1993), 3 works in the collection: Kostiantyn Lomykin (1924–1993) was an Odesa painter of portraits, landscapes, still lifes and thematic pictures, and a People's Artist of the Ukrainian SSR. He was born on 19 August 1924 in Hlukhiv (now Sumy region) and…
 - [Albin Gavdzinskiy](https://odesafineart.com/artist/gavdzinskiy.html) (1923–2014), 7 works in the collection: Albin Gavdzinskiy (1923–2014) was an Odesa painter of landscapes, genre scenes and portraits, and a People's Artist of Ukraine. He was born on 4 July 1923 in the village of Bobryk Pershyi, Odesa region; his family moved…
 - [Hennadiy Malyshev](https://odesafineart.com/artist/malyshev.html) (1922–1999), 4 works in the collection: Hennadiy Malyshev (1922–1999) was an Odesa painter and graphic artist who worked mainly in landscape and still life. He was born on 6 March 1922 in the village of Aksai, now in the Volgograd region of Russia, and died…
-- [Volodymyr Lytvynenko](https://odesafineart.com/artist/lytvynenko.html) (1930–2011), 14 works in the collection: Volodymyr Lytvynenko (1930–2011) was an Odesa painter of cityscapes, genre scenes, still lifes and portraits, and an Honoured Artist of Ukraine. He was born on 3 June 1930 in Hadiach, Poltava region, grew up in Romny…
-- [Hryhorii Kryzhevskyi](https://odesafineart.com/artist/kryzhevskiy.html) (1918–1992), 2 works in the collection: Hryhorii Kryzhevskyi (1918–1992) was a painter of landscapes, still lifes, portraits and thematic pictures, and an Honoured Artist of Ukraine. He was born in Kharkiv on 15 December 1918 and died in Odesa on 9 September…
+- [Volodymyr Lytvynenko](https://odesafineart.com/artist/lytvynenko.html) (1930–2011), 17 works in the collection: Volodymyr Lytvynenko (1930–2011) was an Odesa painter of cityscapes, genre scenes, still lifes and portraits, and an Honoured Artist of Ukraine. He was born on 3 June 1930 in Hadiach, Poltava region, grew up in Romny…
+- [Hryhorii Kryzhevskyi](https://odesafineart.com/artist/kryzhevskiy.html) (1918–1992), 3 works in the collection: Hryhorii Kryzhevskyi (1918–1992) was a painter of landscapes, still lifes, portraits and thematic pictures, and an Honoured Artist of Ukraine. He was born in Kharkiv on 15 December 1918 and died in Odesa on 9 September…
 - [Lev Mezhberg](https://odesafineart.com/artist/mezhberg.html) (1933–2007), 4 works in the collection: Lev Mezhberg (1933–2007), known in the United States as Lev Meshberg, was a painter born in Odesa on 24 August 1933. He died on 17 July 2007 in Carrara, Italy, and is buried in Darien, Connecticut.
 - [Oleksandr Atsmanchuk](https://odesafineart.com/artist/atsmanchuk.html) (1923–1974), 3 works in the collection: Oleksandr Atsmanchuk (1923–1974) was an Odesa painter of portraits, landscapes and thematic pictures, and a teacher. He was born in Odesa on 8 September 1923 and died there on 7 October 1974.
 - [Heorhiy Pavliuk](https://odesafineart.com/artist/pavliuk.html) (1925–1987), 2 works in the collection: Heorhiy Pavliuk (1925–1987) was an Odesa painter and an Honoured Artist of the Ukrainian SSR (1973). He was born in Odesa on 20 November 1925 and died there on 14 November 1987. He was the son of the painter Mykola…
@@ -124,6 +124,11 @@ All pages exist in English (https://odesafineart.com/) and Ukrainian (https://od
 - [Winter City Landscape](https://odesafineart.com/painting/popov-winter-city-landscape.html): Oleksii Popov, 1935 (artist's signature). Oil on cardboard, 31.5 × 39.5 cm (12.4 × 15.6 in). Available, $2,000.
 - [Bather](https://odesafineart.com/painting/zhurakivskiy-bather.html): Viktor Zhurakovskyi, 1992. Oil on canvas, 118 × 90 cm (46.5 × 35.4 in). Available, $5,000.
 - [Peasant Women Gossiping](https://odesafineart.com/painting/lyubimov-peasant-women-gossiping.html): Oleksandr Lyubimov, early 20th century. Oil on panel, 20 × 15.5 cm (7.9 × 6.1 in). Available, $1,200.
+- [Odesa Lane](https://odesafineart.com/painting/lytvynenko-odesa-lane.html): Volodymyr Lytvynenko, 2003. Oil on canvas, 69 × 84.5 cm (27.2 × 33.3 in). Available, $3,000.
+- [City Garden. Summer Day](https://odesafineart.com/painting/lytvynenko-city-garden-summer-day.html): Volodymyr Lytvynenko, 2009. Oil on canvas, 43.8 × 55.3 cm (17.2 × 21.8 in). Available, Price on request.
+- [Beachgoers](https://odesafineart.com/painting/lytvynenko-beachgoers.html): Volodymyr Lytvynenko, date unknown. Oil on cardboard, 33.4 × 45.5 cm (13.1 × 17.9 in). Available, Price on request.
+- [Crimea. Study](https://odesafineart.com/painting/shelyuto-crimea-study.html): Mykola Shelyuto, 1952. Oil on cardboard, 19.3 × 38 cm (7.6 × 15.0 in). Available, Price on request.
+- [Fortress in Sudak](https://odesafineart.com/painting/kryzhevskiy-fortress-in-sudak.html): Hryhorii Kryzhevskyi, date unknown. Tempera on cardboard, 65 × 49 cm (25.6 × 19.3 in). Available, Price on request.
 
 ## Contact
 

@@ -1409,3 +1409,29 @@ footer.site-footer a { color: var(--sea); text-decoration: underline; }
 }
 
 .filter-toggle input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+
+/* ---------- New arrivals ---------- */
+
+.new-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--accent);
+  color: #faf8f4;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 5px 10px;
+  border: 1px solid var(--accent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.thumb-item .new-badge { top: 8px; right: 8px; padding: 3px 8px; font-size: 0.6rem; }
+
+.pg-new-badge { position: static; display: inline-block; margin: 14px 0 18px 8px; padding: 5px 12px; font-size: 0.7rem; }
+.pg-new-badge[hidden] { display: none; }
+
+.new-arrivals-note { margin: -8px 0 26px; color: var(--ink-soft); }

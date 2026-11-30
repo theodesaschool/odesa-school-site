@@ -83,6 +83,15 @@
   <p class="lede" data-i18n="about_text">Одеська школа об'єднала художників, які працювали з 1930-х по 1980-ті й сформували самобутній південний голос у мистецтві того часу — світлоносний колір, вільний мазок і глибоку прив'язаність до міського світла й моря. У цій галереї представлена невелика добірка оригінальних робіт того періоду, кожна з яких доступна для приватного придбання.</p>
 </section>
 
+<section class="bordered" id="new-arrivals" hidden>
+  <h2 class="section-label" data-i18n="new_arrivals_label">Нові надходження</h2>
+  <p class="new-arrivals-note" data-i18n="new_arrivals_note">Нещодавно додані до колекції.</p>
+  <div class="grid" id="new-arrivals-grid"></div>
+  <div class="hero-actions" style="margin-top: 30px;">
+    <a class="btn btn-outline" href="ua/catalog.html?new=1" data-i18n="see_all_new">Усі нові надходження</a>
+  </div>
+</section>
+
 <section class="bordered">
   <h2 class="section-label" data-i18n="featured_label">Обрані картини</h2>
   <div class="grid" id="featured-grid"></div>
@@ -110,6 +119,9 @@
       about_label: "About the Collection",
       about_text: "The Odesa School brought together painters working between the 1930s and 1980s who shaped a distinct southern voice within the art of that period — luminous color, free brushwork, and a deep attachment to the city's light and sea. This gallery presents a small, curated selection of original works from that period, each available for private acquisition.",
       featured_label: "Featured Paintings",
+      new_arrivals_label: "New Arrivals",
+      new_arrivals_note: "Recently added to the collection.",
+      see_all_new: "All New Arrivals",
       see_full_catalog: "See Full Catalog",
       stat_artists: "Artists",
       stat_works: "Original works",
@@ -122,6 +134,9 @@
       about_label: "Про колекцію",
       about_text: "Одеська школа об'єднала художників, які працювали з 1930-х по 1980-ті й сформували самобутній південний голос у мистецтві того часу — світлоносний колір, вільний мазок і глибоку прив'язаність до міського світла й моря. У цій галереї представлена невелика добірка оригінальних робіт того періоду, кожна з яких доступна для приватного придбання.",
       featured_label: "Обрані картини",
+      new_arrivals_label: "Нові надходження",
+      new_arrivals_note: "Нещодавно додані до колекції.",
+      see_all_new: "Усі нові надходження",
       see_full_catalog: "Весь каталог",
       stat_artists: "Художників",
       stat_works: "Оригінальних робіт",
@@ -129,10 +144,17 @@
   };
 
   function renderFeatured(lang) {
+    // Новые поступления — отдельным блоком; если их нет, блок скрыт.
+    const fresh = newArrivals();
+    document.getElementById("new-arrivals").hidden = fresh.length === 0;
+    document.getElementById("new-arrivals-grid").innerHTML = fresh.slice(0, 6)
+      .map((p, i) => paintingCardHtml(p, lang, i))
+      .join("");
+
     const seenArtists = new Set();
     const featured = [];
     for (const p of PAINTINGS) {
-      if (isSold(p)) continue;
+      if (isSold(p) || isNewArrival(p)) continue;
       if (!seenArtists.has(p.artistId)) {
         seenArtists.add(p.artistId);
         featured.push(p);

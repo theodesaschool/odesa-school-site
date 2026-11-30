@@ -185,7 +185,8 @@ def test_llms_txt(page, paintings):
     assert text.startswith("# ") and "/painting/" in text and "/artist/" in text
     for p in paintings:
         if p["status"] != "sold":
-            assert format_price(p["price"], "en") in text, p["id"]
+            want = format_price(p["price"], "en") if "price" in p else "Price on request"
+            assert want in text, p["id"]
 
 
 # ---------- Каталог ----------
@@ -202,6 +203,68 @@ def test_catalog_filter_by_artist(page, paintings):
     assert page.locator("#catalog-grid .painting-card").count() == expected
     page.click("#filter-reset")
     assert page.locator("#catalog-grid .painting-card").count() == len(paintings)
+
+
+# ---------- Новые поступления ----------
+
+def current_new_arrivals(paintings):
+    """Картины, которые сегодня считаются новыми (та же логика, что isNewArrival в js/main.js)."""
+    import datetime
+    today = datetime.datetime.now(datetime.timezone.utc)
+    out = []
+    for p in paintings:
+        if not p.get("added") or p["status"] == "sold":
+            continue
+        added = datetime.datetime.fromisoformat(p["added"]).replace(tzinfo=datetime.timezone.utc)
+        if (today - added).total_seconds() < 60 * 86400:
+            out.append(p)
+    return out
+
+
+def test_added_dates_are_valid(paintings):
+    import datetime
+    for p in paintings:
+        if "added" in p:
+            datetime.date.fromisoformat(p["added"])  # формат ГГГГ-ММ-ДД
+
+
+def test_new_arrival_rules(page):
+    open_page(page, "/index.html")
+    result = page.evaluate(f"""() => {{
+        const now = Date.parse("2026-12-01T12:00:00Z");
+        const p = (added, status) => ({{ added, status: status || "available" }});
+        return [
+            isNewArrival(p("2026-11-30"), now),
+            isNewArrival(p("2026-10-03"), now),
+            isNewArrival(p("2026-09-30"), now),
+            isNewArrival(p("2026-11-30", "sold"), now),
+            isNewArrival({{ status: "available" }}, now),
+        ];
+    }}""")
+    assert result == [True, True, False, False, False]
+
+
+def test_new_arrivals_on_home_and_catalog(page, paintings):
+    fresh = current_new_arrivals(paintings)
+    open_page(page, "/index.html")
+    section = page.locator("#new-arrivals")
+    if fresh:
+        assert section.is_visible()
+        assert page.locator("#new-arrivals-grid .painting-card").count() == min(len(fresh), 6)
+        assert page.locator("#new-arrivals-grid .new-badge").count() == min(len(fresh), 6)
+    else:
+        assert not section.is_visible()
+
+    open_page(page, "/catalog.html?new=1")
+    if fresh:
+        assert page.locator("#catalog-grid .painting-card").count() == len(fresh)
+        page.click("#filter-only-new")
+        cards = page.locator("#catalog-grid .painting-card")
+        assert cards.count() == len(paintings)
+        # новые — первыми
+        assert cards.nth(0).locator(".new-badge").count() == 1
+    else:
+        assert page.locator("#catalog-grid .painting-card").count() == len(paintings)
 
 
 # ---------- Каждая картина и каждый художник ----------
@@ -275,12 +338,19 @@ ALL_CHECK_PAGES = list(STATIC_PAGES) + ["painting/lomykin-winter-morning.html", 
 PRICE_CELLS = ".meta-row--price span:last-child"
 
 
+def expected_price(p, lang):
+    """Цена, как её показывает сайт: из поля price или «On request» / «За запитом»."""
+    if "price" in p:
+        return format_price(p["price"], lang)
+    return {"en": "On request", "ua": "За запитом"}[lang]
+
+
 @pytest.mark.parametrize("lang", ["en", "ua"])
 def test_catalog_shows_prices(page, paintings, lang):
     # у каждой непроданной картины на карточке — её цена; у проданных цены нет
     open_page(page, "/catalog.html", lang)
     shown = sorted(page.locator("#catalog-grid " + PRICE_CELLS).all_text_contents())
-    expected = sorted(format_price(p["price"], lang) for p in paintings if p["status"] != "sold")
+    expected = sorted(expected_price(p, lang) for p in paintings if p["status"] != "sold")
     assert shown == expected
     assert page.locator("#catalog-grid .painting-card.is-sold .meta-row--price").count() == 0
 
@@ -289,7 +359,7 @@ def test_catalog_shows_prices(page, paintings, lang):
 def test_painting_page_shows_price(page, paintings, lang):
     available = next(p for p in paintings if p["status"] != "sold")
     open_page(page, f"/painting/{available['id']}.html", lang)
-    assert page.locator("#pg-meta " + PRICE_CELLS).inner_text() == format_price(available["price"], lang)
+    assert page.locator("#pg-meta " + PRICE_CELLS).inner_text() == expected_price(available, lang)
     sold = next((p for p in paintings if p["status"] == "sold"), None)
     if sold:
         open_page(page, f"/painting/{sold['id']}.html", lang)

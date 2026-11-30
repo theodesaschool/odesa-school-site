@@ -59,9 +59,27 @@ function priceLabel(p, lang, t) {
   return `$${digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
 }
 
-// Проданные работы — в конце списка, порядок остальных не меняется.
+// Новые поступления: у картины есть поле added ("ГГГГ-ММ-ДД"), и с этой даты
+// прошло меньше NEW_ARRIVAL_DAYS дней. Проданные новыми не считаются.
+const NEW_ARRIVAL_DAYS = 60;
+function isNewArrival(p, now) {
+  if (!p.added || isSold(p)) return false;
+  const added = Date.parse(p.added + "T00:00:00Z");
+  return !isNaN(added) && ((now || Date.now()) - added) < NEW_ARRIVAL_DAYS * 86400000;
+}
+
+// Новые поступления, самые свежие первыми.
+function newArrivals(list) {
+  return (list || PAINTINGS).filter(p => isNewArrival(p))
+    .sort((a, b) => b.added.localeCompare(a.added));
+}
+
+// Сначала новые поступления, потом остальные доступные, проданные — в конце.
+// Внутри групп порядок не меняется.
 function availableFirst(list) {
-  return list.filter(p => !isSold(p)).concat(list.filter(isSold));
+  const fresh = list.filter(p => isNewArrival(p));
+  const rest = list.filter(p => !isSold(p) && !isNewArrival(p));
+  return fresh.concat(rest, list.filter(isSold));
 }
 
 function similarMailtoHref(p, lang) {
@@ -205,6 +223,7 @@ function paintingCardHtml(p, lang, seed) {
       <a class="canvas${frontPhoto ? " has-photo" : ""}" style="${frontPhoto ? "" : gradientStyle}" href="${paintingHref}">
         ${media}
         <span class="status-badge status-${p.status}">${statusLabel(p.status, t)}</span>
+        ${isNewArrival(p) ? `<span class="new-badge">${t.new_badge}</span>` : ""}
       </a>
       <div class="card-body">
         <a href="${paintingHref}" class="painting-title-link"><h3 class="painting-title">${p.title[lang]}, ${yearText}</h3></a>
@@ -235,6 +254,7 @@ function paintingThumbHtml(p, lang, seed) {
     <a class="thumb-item${frontPhoto ? " has-photo" : ""}" href="painting/${p.id}.html" style="${frontPhoto ? "" : `background: linear-gradient(135deg, ${gA}, ${gC});`}">
       ${media}
       ${isSold(p) ? `<span class="thumb-sold">${statusLabel(p.status, I18N_COMMON[lang])}</span>` : ""}
+      ${isNewArrival(p) ? `<span class="new-badge">${I18N_COMMON[lang].new_badge}</span>` : ""}
       <span class="thumb-title">${p.title[lang]}, ${yearLabel(p, lang)}</span>
     </a>
   `;

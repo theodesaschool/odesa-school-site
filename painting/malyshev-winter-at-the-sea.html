@@ -92,7 +92,7 @@
     <div class="pg-details">
       <a class="pg-artist-link" id="pg-artist-link" href="#"></a><span class="pg-artist-years" id="pg-artist-years"></span>
       <h2 id="pg-title"></h2>
-      <div class="pg-status-badge" id="pg-status"></div>
+      <div class="pg-status-badge" id="pg-status"></div><span class="new-badge pg-new-badge" id="pg-new" hidden></span>
       <div class="pg-meta" id="pg-meta"></div>
       <p class="sold-note" id="pg-sold-note" style="display:none;"></p>
       <a class="inquire-btn" id="pg-inquire"></a>
@@ -264,6 +264,9 @@
     const statusEl = document.getElementById("pg-status");
     statusEl.textContent = statusLabel(p.status, t);
     statusEl.className = `pg-status-badge status-${p.status}`;
+    const newEl = document.getElementById("pg-new");
+    newEl.textContent = t.new_badge;
+    newEl.hidden = !isNewArrival(p);
 
     const metaRows = [
       [t.medium_field, p.medium[lang]],
