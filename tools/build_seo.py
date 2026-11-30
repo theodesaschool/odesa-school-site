@@ -74,7 +74,7 @@ STATIC_DESC_UA = {
 # Тип страницы для разметки schema.org
 STATIC_SCHEMA = {"index.html": "WebPage", "catalog.html": "CollectionPage", "artists.html": "CollectionPage",
                  "how-to-buy.html": "WebPage", "about.html": "AboutPage", "contact.html": "ContactPage"}
-INSTAGRAM = "https://instagram.com/theodesaschool"
+INSTAGRAM = "https://instagram.com/odesafineart"
 # Счётчик посещений Umami Cloud (без cookies; видит метки utm_* в ссылках). Код сайта не секретный.
 # data-domains: считаем только живой сайт, а не localhost и тесты.
 ANALYTICS = ('<script defer src="https://cloud.umami.is/script.js" '
