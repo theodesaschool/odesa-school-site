@@ -314,6 +314,21 @@ def test_enquire_button_in_catalog(page):
     assert href.startswith(f"mailto:{EMAIL}")
 
 
+def test_enquire_email_language(page, paintings):
+    """Письмо из кнопки — на языке страницы и со ссылкой на страницу того же языка."""
+    from urllib.parse import urlsplit, parse_qs
+    p = next(x for x in paintings if x.get("status") != "sold")
+    for lang, path, greeting, link in [
+        ("en", f"/painting/{p['id']}.html", "Hello", f"https://odesafineart.com/painting/{p['id']}.html"),
+        ("ua", f"/ua/painting/{p['id']}.html", "Добрий день", f"https://odesafineart.com/ua/painting/{p['id']}.html"),
+    ]:
+        page.goto(path, wait_until="networkidle")
+        q = parse_qs(urlsplit(page.locator("#pg-inquire").get_attribute("href")).query)
+        assert p["title"][lang] in q["subject"][0], lang
+        assert q["body"][0].startswith(greeting), lang
+        assert link in q["body"][0], lang
+
+
 # ---------- Телефон ----------
 
 MOBILE_PAGES = list(STATIC_PAGES) + ["painting/lomykin-winter-morning.html", "artist/shelyuto.html"]

@@ -538,7 +538,7 @@ class Builder:
                        "\n".join(f"    <li>{html.escape(re.sub(r'<[^>]+>', '', x))}</li>" for x in prov) +
                        "\n  </ul>\n" if prov else "")
                     + f'  <p><a href="catalog.html">{esc(L["back"])}</a> · '
-                      f'<a href="mailto:{esc(CONTACT_EMAIL)}?subject={quote("Enquiry: " + p["title"]["en"])}">'
+                      f'<a href="mailto:{esc(CONTACT_EMAIL)}?subject={quote(("Запит: " if lang == "ua" else "Enquiry: ") + p["title"][lang])}">'
                       f'{esc(L["enquire"])}</a></p>\n'
                       '</main>'
                 )

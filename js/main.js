@@ -39,11 +39,25 @@ function showFetchErrorBanner() {
 
 const GALLERY_EMAIL = "nataliiavas.uk@gmail.com";
 
+// Письмо «Запросить информацию» / «Спросить о похожих» — на языке страницы,
+// со ссылкой на страницу картины на том же языке.
+function paintingPageUrl(p, lang) {
+  return `https://odesafineart.com/${lang === "ua" ? "ua/" : ""}painting/${p.id}.html`;
+}
+
+function mailtoHref(subject, body) {
+  return `mailto:${GALLERY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 function inquireMailtoHref(p, lang) {
   const artist = getArtist(p.artistId);
-  const subject = `Inquiry: ${p.title[lang]} (${p.id})`;
-  const body = `Hello,\n\nI'm interested in "${p.title[lang]}" by ${artist.name[lang]}.\nhttps://odesafineart.com/painting/${p.id}.html\n\nMy country (for the delivery quote): \n\n`;
-  return `mailto:${GALLERY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const title = p.title[lang], name = artist.name[lang], url = paintingPageUrl(p, lang);
+  if (lang === "ua") {
+    return mailtoHref(`Запит: ${title} (${p.id})`,
+      `Добрий день!\n\nМене цікавить картина «${title}», автор — ${name}.\n${url}\n\nМоя країна (щоб розрахувати доставку): \n\n`);
+  }
+  return mailtoHref(`Inquiry: ${title} (${p.id})`,
+    `Hello,\n\nI'm interested in "${title}" by ${name}.\n${url}\n\nMy country (for the delivery quote): \n\n`);
 }
 
 function isSold(p) {
@@ -84,9 +98,13 @@ function availableFirst(list) {
 
 function similarMailtoHref(p, lang) {
   const artist = getArtist(p.artistId);
-  const subject = `Similar works: ${p.title[lang]} (${p.id})`;
-  const body = `Hello,\n\nI saw that "${p.title[lang]}" by ${artist.name[lang]} has been sold. Do you have similar works?\nhttps://odesafineart.com/painting/${p.id}.html\n\n`;
-  return `mailto:${GALLERY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const title = p.title[lang], name = artist.name[lang], url = paintingPageUrl(p, lang);
+  if (lang === "ua") {
+    return mailtoHref(`Схожі роботи: ${title} (${p.id})`,
+      `Добрий день!\n\nБачу, що картину «${title}» (автор — ${name}) вже продано. Чи є у вас схожі роботи?\n${url}\n\n`);
+  }
+  return mailtoHref(`Similar works: ${title} (${p.id})`,
+    `Hello,\n\nI saw that "${title}" by ${name} has been sold. Do you have similar works?\n${url}\n\n`);
 }
 
 function inquireEmailHintHtml(t) {
