@@ -79,6 +79,9 @@ INSTAGRAM = "https://instagram.com/odesafineart"
 # data-domains: считаем только живой сайт, а не localhost и тесты.
 ANALYTICS = ('<script defer src="https://cloud.umami.is/script.js" '
              'data-website-id="d870f981-3cc2-4a80-8f86-041506527e39" data-domains="odesafineart.com"></script>')
+# Подтверждение сайта в Pinterest (бизнес-аккаунт Odesa Fine Art, 5.12.2026). Код не секретный; не удалять,
+# иначе Pinterest снимет подтверждение и перестанет показывать статистику по сайту.
+PINTEREST_VERIFY = '<meta name="p:domain_verify" content="75c50ab3cb1cc1901b9a8a2bce2a9def">'
 
 # Языки: en — в корне сайта, ua — в папке ua/. hreflang и og:locale — стандартные коды (украинский = uk)
 LANGS = ("en", "ua")
@@ -249,6 +252,7 @@ class Builder:
             target = "/" + lang_path(path, other)
             lines += [
                 f'<meta name="description" content="{esc(desc)}">',
+                PINTEREST_VERIFY,
                 f'<link rel="canonical" href="{esc(self.url(own))}">',
                 *self.alternates(path),
                 f'<meta property="og:site_name" content="{SITE_NAME}">',
